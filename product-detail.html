@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - TerraCore Stone</title>
+  <meta name="description" content="Get full specifications, dimensions, finishes, and original photos of our premium natural stone product.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Product details custom styling */
+    .detail-container {
+      padding: 60px 0;
+    }
+    .breadcrumbs-trail {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 30px;
+      font-family: var(--font-heading);
+    }
+    .breadcrumbs-trail a {
+      color: var(--color-secondary);
+      transition: var(--transition-smooth);
+      text-decoration: none;
+    }
+    .breadcrumbs-trail a:hover {
+      color: var(--color-accent);
+    }
+    .breadcrumbs-trail span {
+      margin: 0 8px;
+    }
+    .detail-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+    .detail-gallery {
+      background-color: var(--color-light-bg);
+      border-radius: 16px;
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+    }
+    .detail-main-img {
+      width: 100%;
+      height: auto;
+      min-height: 300px;
+      max-height: 550px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+      cursor: zoom-in;
+    }
+    .detail-main-img:hover {
+      transform: scale(1.03);
+    }
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 800px;
+    }
+    .detail-cat-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--color-border);
+      color: var(--color-primary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 15px;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      font-family: var(--font-heading);
+    }
+    .detail-cat-badge:hover {
+      background-color: var(--color-primary);
+      color: #ffffff;
+    }
+    .detail-title {
+      font-size: 2.2rem;
+      color: var(--color-primary);
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+    .detail-divider {
+      height: 3px;
+      width: 60px;
+      background-color: var(--color-accent);
+      margin-bottom: 25px;
+      border: none;
+    }
+    .detail-desc {
+      color: #444;
+      line-height: 1.7;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+    .detail-desc p {
+      margin-bottom: 15px;
+    }
+    .detail-desc h2, .detail-desc h3 {
+      font-size: 1.2rem;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+      margin-top: 20px;
+    }
+    
+    /* Specifications Table */
+    .specs-table-wrapper {
+      margin-bottom: 35px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    .specs-table th {
+      background-color: var(--color-primary);
+      color: #ffffff;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+    .specs-table td {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .specs-table tr:last-child td {
+      border-bottom: none;
+    }
+    .specs-table tr:nth-child(even) {
+      background-color: var(--color-light-bg);
+    }
+    .specs-table td strong {
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+    }
+    
+    .inquiry-trigger-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--color-primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-smooth);
+      font-family: var(--font-heading);
+    }
+    .inquiry-trigger-btn:hover {
+      background-color: var(--color-secondary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .inquiry-trigger-btn svg {
+      margin-right: 10px;
+    }
+
+    /* Modal Form Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-box {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 550px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      transform: translateY(-30px);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+    .modal-overlay.active .modal-box {
+      transform: translateY(0);
+    }
+    .modal-header {
+      background-color: var(--color-primary);
+      color: #ffffff;
+      padding: 20px 25px;
+      position: relative;
+    }
+    .modal-header h3 {
+      font-size: 1.4rem;
+      margin-bottom: 5px;
+      padding-right: 30px;
+    }
+    .modal-header p {
+      font-size: 12px;
+      opacity: 0.8;
+      margin-bottom: 0;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.7;
+      transition: var(--transition-smooth);
+    }
+    .modal-close-btn:hover {
+      opacity: 1;
+    }
+    .modal-body {
+      padding: 25px;
+    }
+    .modal-form-group {
+      margin-bottom: 18px;
+    }
+    .modal-form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+      font-family: var(--font-heading);
+    }
+    .modal-form-input {
+      width: 100%;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #333;
+      transition: var(--transition-smooth);
+    }
+    .modal-form-input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(108,117,125,0.15);
+    }
+    .captcha-container {
+      background-color: var(--color-light-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .captcha-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0 !important;
+      flex-grow: 1;
+    }
+    .captcha-input {
+      width: 90px;
+      padding: 8px 12px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .modal-submit-btn {
+      width: 100%;
+      background-color: var(--color-primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      font-family: var(--font-heading);
+      margin-top: 10px;
+    }
+    .modal-submit-btn:hover {
+      background-color: var(--color-secondary);
+    }
+
+    /* Related Products Layout */
+    .related-section {
+      border-top: 1px solid var(--color-border);
+      padding-top: 50px;
+    }
+    .related-title {
+      font-size: 1.6rem;
+      color: var(--color-primary);
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: var(--font-heading);
+      text-align: left;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 25px;
+    }
+    .related-card {
+      background-color: var(--color-light-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+    .related-card:hover {
+      background-color: #ffffff;
+      border-color: var(--color-accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .related-card-img {
+      height: 160px;
+      overflow: hidden;
+      background-color: #e9ecef;
+    }
+    .related-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+    .related-card:hover .related-card-img img {
+      transform: scale(1.05);
+    }
+    .related-card-body {
+      padding: 15px;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .related-card h5 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin: 0;
+      transition: var(--transition-smooth);
+    }
+    .related-card:hover h5 {
+      color: var(--color-accent);
+    }
+    .no-details-message {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    
+    /* Full Screen Image Zoom Modal */
+    .zoom-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .zoom-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .zoom-img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    .zoom-close {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      color: #ffffff;
+      font-size: 35px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <strong>EXPORTS TO 20+ COUNTRIES</strong>
+      </div>
+      <div class="top-bar-right">
+        <div class="social-icons">
+          <a href="https://www.facebook.com/profile.php?id=61575620795843" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="main-header">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html">
+          <img src="logo-light.svg" alt="TerraCore Stone Logo">
+        </a>
+      </div>
+      
+      <button class="mobile-toggle" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item dropdown">
+            <a href="about.html" class="nav-link">About Us</a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-item"><a href="about.html#factory">Factory</a></li>
+              <li class="dropdown-item"><a href="about.html#packaging">Packaging</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown active">
+            <a href="products.html" class="nav-link">Products</a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-item"><a href="products.html#natural-stones">Natural Stones</a></li>
+              <li class="dropdown-item"><a href="products.html#stone-products">Stone Products</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Banner Header -->
+  <section class="about-header" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://balajistoneexports.com/wp-content/uploads/2025/07/bg_image.webp')">
+    <div class="container">
+      <h1 id="header-title">Product Details</h1>
+      <p id="header-subtitle">Premium Indian Building Stones</p>
+    </div>
+  </section>
+
+  <!-- Main Details Content -->
+  <section class="detail-container">
+    <div class="container">
+      
+      <!-- Breadcrumbs -->
+      <div class="breadcrumbs-trail">
+        <a href="index.html">Home</a><span>/</span><a href="products.html">Products</a><span>/</span><a href="#" id="breadcrumb-category">Category</a><span>/</span><strong id="breadcrumb-current" style="color: var(--color-primary);">Product</strong>
+      </div>
+
+      <!-- Main Columns -->
+      <div class="detail-grid" id="details-grid">
+        
+        <!-- Left: Image Gallery -->
+        <div class="detail-gallery">
+          <img src="" alt="Product Detail Image" id="product-img" class="detail-main-img">
+        </div>
+
+        <!-- Right: Text details & specifications -->
+        <div class="detail-info">
+          <a href="#" class="detail-cat-badge" id="product-cat-badge">Category</a>
+          <h2 class="detail-title" id="product-title">Loading Product Title...</h2>
+          <hr class="detail-divider">
+          
+          <!-- Specifications Table -->
+          <div class="specs-table-wrapper" id="specs-wrapper" style="display: none;">
+            <table class="specs-table">
+              <thead>
+                <tr>
+                  <th colspan="2">Technical Specifications</th>
+                </tr>
+              </thead>
+              <tbody id="specs-tbody">
+                <!-- Injected Dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Description -->
+          <div class="detail-desc" id="product-desc">
+            <p>Loading specifications, images, and descriptions from database...</p>
+          </div>
+
+          <!-- Button -->
+          <button class="inquiry-trigger-btn" id="open-inquiry-modal">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 10.742h.008v.008h-.008v-.008zm.002 0h.008v.008h-.008v-.008zm.006 0h.008v.008h-.008v-.008zm-7.684 5h12v-11h-12v11zm15.5 0l4.5 3.5v-13l-4.5 3.5v6z"/></svg>
+            Make an Enquiry
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <div class="related-section" id="related-section-block" style="display: none;">
+        <h4 class="related-title">Related Products</h4>
+        <div class="related-grid" id="related-products-grid">
+          <!-- Injected Dynamically -->
+        </div>
+      </div>
+
+      <!-- Error block -->
+      <div class="no-details-message" id="error-block" style="display: none;">
+        <h3>Product Details Not Found</h3>
+        <p>The product you are trying to view does not exist or may have been updated.</p>
+        <a href="products.html" class="btn">Return to Catalog</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Inquiry Form Popup Modal Overlay -->
+  <div class="modal-overlay" id="inquiry-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-product-header">Product Enquiry</h3>
+        <p id="modal-product-subheader">Send us your requirements, sizes, and destination port for a quick export quote.</p>
+        <button class="modal-close-btn" id="close-inquiry-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="inquiry-form" class="modal-body">
+        <!-- Hidden product input -->
+        <input type="hidden" name="inquiry_product" id="inquiry-hidden-product">
+        
+        <div class="modal-form-group">
+          <label for="client-name">Your Name *</label>
+          <input type="text" id="client-name" class="modal-form-input" required placeholder="e.g. John Doe">
+        </div>
+
+        <div class="modal-form-group">
+          <label for="client-email">Your Email *</label>
+          <input type="email" id="client-email" class="modal-form-input" required placeholder="e.g. john@example.com">
+        </div>
+
+        <div class="modal-form-group">
+          <label for="client-phone">Contact Number / WhatsApp *</label>
+          <input type="text" id="client-phone" class="modal-form-input" required placeholder="e.g. +1 555 123 4567">
+        </div>
+
+        <div class="modal-form-group">
+          <label for="client-message">Your Inquiry Message *</label>
+          <textarea id="client-message" class="modal-form-input" rows="3" required placeholder="Describe dimensions, thickness, finish (honed/natural), quantity, and target port."></textarea>
+        </div>
+
+        <!-- Captcha -->
+        <div class="modal-form-group">
+          <label>Human Verification *</label>
+          <div class="captcha-container">
+            <span class="captcha-label" id="captcha-question">What is 5 + 3?</span>
+            <input type="number" id="captcha-answer" class="modal-form-input captcha-input" required placeholder="?">
+          </div>
+        </div>
+
+        <button type="submit" class="modal-submit-btn">Send Export Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Zoom image overlay -->
+  <div class="zoom-overlay" id="zoom-modal">
+    <button class="zoom-close" id="zoom-close-btn">&times;</button>
+    <img src="" alt="Zoomed view" class="zoom-img" id="zoom-target-img">
+  </div>
+
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-widget">
+          <div style="margin-bottom: 20px;">
+            <img src="logo-dark.svg" alt="TerraCore Stone Logo" style="height: 50px;">
+          </div>
+          <p>Premium Indian Natural Stone Exporters. Delivering world-class Sandstone, Marble, Granite, Slate, and Quartzite across 20+ countries with unmatched craftsmanship, integrity, and commitment to quality.</p>
+        </div>
+
+        <div class="footer-widget">
+          <h4 class="footer-widget-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-widget">
+          <h4 class="footer-widget-title">Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html#natural-stones">Natural Stones</a></li>
+            <li><a href="products.html#stone-products">Stone Products</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-widget footer-contact-details">
+          <h4 class="footer-widget-title">Contact Details</h4>
+          <p>Office No. 20, First Floor, Shivalick Chamber 2, Near Shiv Shakti Chamber-2, 8-A National highway, Trajpar, Morbi, Gujarat, 363641.</p>
+          <p>Phone: <a href="tel:+918238150989">+91 82381 50989</a></p>
+          <p>Email: <a href="mailto:Deep.skyimpex@gmail.com">Deep.skyimpex@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Absolute Footer -->
+    <div class="absolute-footer">
+      <div class="container">
+        <p>&copy; 2026 TerraCore Stone. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/918238150989?text=Hello%20TerraCore%20Stone,%20I%20have%20an%20inquiry%20regarding%20natural%20stones." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.248 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.739-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.963C16.48 2.01 14.041.985 11.53.985 6.096.985 1.674 5.357 1.67 10.785c-.001 1.761.463 3.483 1.345 5.016l-.995 3.637 3.73-.972c1.472.8 3.037 1.22 4.606 1.22l.006-.002zm11.528-7.797c-.301-.15-1.782-.876-2.057-.976-.275-.1-.476-.15-.676.15-.2.3-.777.976-.951 1.176-.175.2-.351.224-.652.074-1.282-.64-2.115-1.055-2.966-2.51-.226-.388.226-.361.648-1.2.075-.15.038-.282-.019-.382-.056-.1-.476-1.144-.652-1.567-.172-.411-.367-.354-.505-.361-.131-.006-.282-.008-.433-.008-.15 0-.396.056-.604.282-.208.226-.792.774-.792 1.889 0 1.115.811 2.193.924 2.344.113.15 1.597 2.438 3.869 3.414.54.232.962.37 1.291.474.543.172 1.037.148 1.428.09.435-.064 1.782-.726 2.032-1.429.25-.701.25-1.302.175-1.429-.075-.125-.275-.2-.576-.35z"/>
+    </svg>
+  </a>
+
+  <!-- Dynamic Details Injection -->
+  <script src="products-data.js"></script>
+  <script>
+    // Mobile menu toggle
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      mobileToggle.classList.toggle('active');
+    });
+
+    // Captcha Logic variables
+    let num1 = 0, num2 = 0, correctSum = 0;
+
+    function generateCaptcha() {
+      num1 = Math.floor(Math.random() * 9) + 2;
+      num2 = Math.floor(Math.random() * 9) + 2;
+      correctSum = num1 + num2;
+      document.getElementById('captcha-question').textContent = `What is ${num1} + ${num2}? *`;
+    }
+
+    // Dynamic Loader
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const productSlug = urlParams.get('id');
+
+      const detailsGrid = document.getElementById('details-grid');
+      const errorBlock = document.getElementById('error-block');
+      const headerTitle = document.getElementById('header-title');
+      const headerSubtitle = document.getElementById('header-subtitle');
+
+      if (!productSlug || !window.productsData || !window.productsData.products[productSlug]) {
+        // Show error message
+        detailsGrid.style.display = 'none';
+        errorBlock.style.display = 'block';
+        headerTitle.textContent = "Product Not Found";
+        return;
+      }
+
+      const product = window.productsData.products[productSlug];
+
+      // Update basic fields
+      document.title = `${product.title} - TerraCore Stone`;
+      headerTitle.textContent = product.title;
+      headerSubtitle.textContent = `Premium Collection: ${product.category_name}`;
+
+      // Breadcrumbs
+      const breadCategory = document.getElementById('breadcrumb-category');
+      const breadCurrent = document.getElementById('breadcrumb-current');
+      breadCategory.textContent = product.category_name;
+      breadCategory.href = `category.html?id=${product.category_slug}`;
+      breadCurrent.textContent = product.title;
+
+      // Category badge
+      const badge = document.getElementById('product-cat-badge');
+      badge.textContent = product.category_name;
+      badge.href = `category.html?id=${product.category_slug}`;
+
+      // Product Title
+      document.getElementById('product-title').textContent = product.title;
+
+      // Image
+      const mainImg = document.getElementById('product-img');
+      mainImg.src = product.image;
+      mainImg.alt = product.title;
+
+      // Description
+      document.getElementById('product-desc').innerHTML = product.description;
+
+      // Specifications Table
+      const specsKeys = Object.keys(product.specifications);
+      if (specsKeys.length > 0) {
+        const specsTbody = document.getElementById('specs-tbody');
+        specsTbody.innerHTML = '';
+        specsKeys.forEach(key => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td width="40%"><strong>${key}</strong></td>
+            <td>${product.specifications[key]}</td>
+          `;
+          specsTbody.appendChild(row);
+        });
+        document.getElementById('specs-wrapper').style.display = 'block';
+      }
+
+      // Related Products
+      const categoryProducts = window.productsData.categories[product.category_slug].products;
+      // Filter out current product
+      const filteredRelated = categoryProducts.filter(p => p.slug !== productSlug);
+      
+      if (filteredRelated.length > 0) {
+        const relatedGrid = document.getElementById('related-products-grid');
+        relatedGrid.innerHTML = '';
+        
+        // Take up to 4 related products randomly
+        const shuffled = filteredRelated.sort(() => 0.5 - Math.random());
+        const selected = shuffled.slice(0, 4);
+
+        selected.forEach(r => {
+          const card = document.createElement('a');
+          card.href = `product-detail.html?id=${r.slug}`;
+          card.className = 'related-card';
+          card.innerHTML = `
+            <div class="related-card-img">
+              <img src="${r.image}" alt="${r.title}">
+            </div>
+            <div class="related-card-body">
+              <h5>${r.title}</h5>
+            </div>
+          `;
+          relatedGrid.appendChild(card);
+        });
+        document.getElementById('related-section-block').style.display = 'block';
+      }
+
+      // Full Image Zoom Event
+      const zoomModal = document.getElementById('zoom-modal');
+      const zoomTargetImg = document.getElementById('zoom-target-img');
+      
+      mainImg.addEventListener('click', () => {
+        zoomTargetImg.src = mainImg.src;
+        zoomModal.classList.add('active');
+      });
+
+      document.getElementById('zoom-close-btn').addEventListener('click', () => {
+        zoomModal.classList.remove('active');
+      });
+      zoomModal.addEventListener('click', (e) => {
+        if (e.target === zoomModal) zoomModal.classList.remove('active');
+      });
+
+      // Inquiry Modal trigger events
+      const inquiryModal = document.getElementById('inquiry-modal');
+      const openModalBtn = document.getElementById('open-inquiry-modal');
+      const closeModalBtn = document.getElementById('close-inquiry-modal');
+      const hiddenProduct = document.getElementById('inquiry-hidden-product');
+
+      openModalBtn.addEventListener('click', () => {
+        document.getElementById('modal-product-header').textContent = `Inquiry: ${product.title}`;
+        hiddenProduct.value = product.title;
+        generateCaptcha();
+        inquiryModal.classList.add('active');
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        inquiryModal.classList.remove('active');
+      });
+
+      inquiryModal.addEventListener('click', (e) => {
+        if (e.target === inquiryModal) inquiryModal.classList.remove('active');
+      });
+
+      // Inquiry Form Submission
+      const inquiryForm = document.getElementById('inquiry-form');
+      inquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const answer = parseInt(document.getElementById('captcha-answer').value, 10);
+        if (answer !== correctSum) {
+          alert("Incorrect human verification answer. Please try again.");
+          generateCaptcha();
+          document.getElementById('captcha-answer').value = '';
+          return;
+        }
+
+        // Gather details
+        const name = document.getElementById('client-name').value;
+        const email = document.getElementById('client-email').value;
+        const phone = document.getElementById('client-phone').value;
+        const msg = document.getElementById('client-message').value;
+
+        // Display success toast notification
+        const toast = document.createElement('div');
+        toast.className = 'toast-success active';
+        toast.innerHTML = `
+          <strong>Inquiry Sent Successfully!</strong><br>
+          Thank you ${name}. We have received your inquiry for "${product.title}" and will email you at ${email} shortly.
+        `;
+        document.body.appendChild(toast);
+
+        // Reset form
+        inquiryForm.reset();
+        inquiryModal.classList.remove('active');
+
+        // Remove toast after 5s
+        setTimeout(() => {
+          toast.classList.remove('active');
+          setTimeout(() => toast.remove(), 400);
+        }, 5000);
+      });
+    });
+  </script>
+
+</body>
+</html>

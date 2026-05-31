@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products Catalog - TerraCore Stone | Natural Stones, Products & Veneers</title>
+  <meta name="description" content="Browse our complete collection of natural building stones: slate, sandstone, granite, marble, pool tiles, pebbles, and ultra-thin flexible stone veneers.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Unique products page styles */
+    .products-category-section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .products-category-section:last-child {
+      border-bottom: none;
+    }
+    .product-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .item-card {
+      background-color: var(--color-light-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+    .item-card:hover {
+      background-color: #ffffff;
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-accent);
+      transform: translateY(-5px);
+    }
+    .item-card-img {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+      background-color: #e9ecef;
+    }
+    .item-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+    .item-card:hover .item-card-img img {
+      transform: scale(1.08);
+    }
+    .item-card-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: var(--color-primary);
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: var(--font-heading);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .item-card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .item-card h4 {
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+      border-bottom: 2px solid var(--color-border);
+      padding-bottom: 8px;
+    }
+    .item-card p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <strong>EXPORTS TO 20+ COUNTRIES</strong>
+      </div>
+      <div class="top-bar-right">
+        <div class="social-icons">
+          <a href="https://www.facebook.com/profile.php?id=61575620795843" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="main-header">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html">
+          <img src="logo-light.svg" alt="TerraCore Stone Logo">
+        </a>
+      </div>
+      
+      <button class="mobile-toggle" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item dropdown">
+            <a href="about.html" class="nav-link">About Us</a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-item"><a href="about.html#factory">Factory</a></li>
+              <li class="dropdown-item"><a href="about.html#packaging">Packaging</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown active">
+            <a href="products.html" class="nav-link">Products</a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-item"><a href="products.html#natural-stones">Natural Stones</a></li>
+              <li class="dropdown-item"><a href="products.html#stone-products">Stone Products</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Banner Header -->
+  <section class="about-header" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://balajistoneexports.com/wp-content/uploads/2025/07/bg_image.webp')">
+    <div class="container">
+      <h1>Our Products Catalog</h1>
+      <p>Premium Indian Building Stones Engineered for Global Standards</p>
+    </div>
+  </section>
+
+  <!-- Category 1: Natural Stones -->
+  <section class="products-category-section" id="natural-stones">
+    <div class="container">
+      <div class="section-title-wrapper" style="text-align: left; margin-bottom: 20px;">
+        <span class="section-subtitle">01 / Raw Material Blocks</span>
+        <h2 class="section-title" style="display: block; text-align: left; padding-bottom: 10px;">Natural Stones</h2>
+        <p style="color: #666; margin-top: 10px;">We manufacture, cut, and finish seven distinct families of raw Indian natural stones, available in block formats, randomized slabs, and custom dimension tiles.</p>
+      </div>
+
+      <div class="product-list-grid">
+        <!-- Slate -->
+        <a href="category.html?id=slate-stone" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/slate_stone-1-1-480x360.webp" alt="Slate Stone">
+            <span class="item-card-badge">16 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Slate Stone</h4>
+            <p>Extremely weather-resistant structural slate. Hand-split textures give premium roofing and architectural siding character.</p>
+          </div>
+        </a>
+        <!-- Sandstone -->
+        <a href="category.html?id=sandstone" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/sandstone-1-1-480x360.webp" alt="Sandstone">
+            <span class="item-card-badge">11 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Sandstone</h4>
+            <p>High quartz-content blocks processed into durable paving stones, patio slabs, and step risers with skid-free surfaces.</p>
+          </div>
+        </a>
+        <!-- Quartzite -->
+        <a href="category.html?id=quartzite" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/quartzite-1-480x360.webp" alt="Quartzite">
+            <span class="item-card-badge">7 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Quartzite</h4>
+            <p>Crystalline, high-hardness stone panels containing structural mica. Resists thermal cracking and acid staining.</p>
+          </div>
+        </a>
+        <!-- Limestone -->
+        <a href="category.html?id=limestone" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/08/limestoneproduct-480x360.webp" alt="Limestone">
+            <span class="item-card-badge">4 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Limestone</h4>
+            <p>Uniform grain composition available in Kota blue, yellow, and brown. Popular for high-density landscaping applications.</p>
+          </div>
+        </a>
+        <!-- Granite -->
+        <a href="category.html?id=granite" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/granite-1-1-480x360.webp" alt="Granite">
+            <span class="item-card-badge">19 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Granite</h4>
+            <p>Processed structural granite in multiple finishes (polished, flamed, leathered). High crushing strength for high-impact countertops.</p>
+          </div>
+        </a>
+        <!-- Marble -->
+        <a href="category.html?id=marble" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/marble-1-480x360.webp" alt="Marble">
+            <span class="item-card-badge">10 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Marble</h4>
+            <p>Fine-grain premium Indian white and colored marbles. Elegant veining suitable for residential floor patterns.</p>
+          </div>
+        </a>
+        <!-- Porcelain -->
+        <a href="category.html?id=porcelain" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/porcelain-480x360.webp" alt="Porcelain">
+            <span class="item-card-badge">10 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Porcelain</h4>
+            <p>Highly sintered tiles presenting wood, concrete, and premium marble finishes. Zero water absorption for wet areas.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category 2: Manufactured Products -->
+  <section class="products-category-section section-bg-light" id="stone-products">
+    <div class="container">
+      <div class="section-title-wrapper" style="text-align: left; margin-bottom: 20px;">
+        <span class="section-subtitle">02 / Finished Formats</span>
+        <h2 class="section-title" style="display: block; text-align: left; padding-bottom: 10px;">Stone Products</h2>
+        <p style="color: #666; margin-top: 10px;">Precisely cut stone building components designed for cladding, swimming pools, pathways, and accents.</p>
+      </div>
+
+      <div class="product-list-grid">
+        <!-- Cladding -->
+        <a href="category.html?id=wall-cladding" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/wall_cladding-480x360.webp" alt="Wall Cladding">
+            <span class="item-card-badge">13 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Wall Cladding</h4>
+            <p>Interlocking split-face stone panels designed for quick mechanical installation on exterior structural walls.</p>
+          </div>
+        </a>
+        <!-- Pool Tiles -->
+        <a href="category.html?id=swimming-pool-tiles" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/swimming_pool_tiles-480x360.webp" alt="Swimming Pool Tiles">
+            <span class="item-card-badge">5 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Swimming Pool Tiles</h4>
+            <p>Subtle textured natural stones resistant to pool chemical erosion. Natural cooling properties under hot sunlight.</p>
+          </div>
+        </a>
+        <!-- Pebbles -->
+        <a href="category.html?id=stone-pebbles" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/stone_pebbles-480x360.webp" alt="Stone Pebbles">
+            <span class="item-card-badge">10 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Stone Pebbles</h4>
+            <p>Tumbled natural river and quartzite pebbles. Multi-colored varieties for decorative planters and water features.</p>
+          </div>
+        </a>
+        <!-- Slate Chips -->
+        <a href="category.html?id=slate-stone-chips" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/slate_stone_chips-480x360.webp" alt="Slate Stone Chips">
+            <span class="item-card-badge">6 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Slate Stone Chips</h4>
+            <p>Crushed landscaping aggregates. Natural flat shapes ensure optimal drainage and decorative gravel coverage.</p>
+          </div>
+        </a>
+        <!-- Cobble -->
+        <a href="category.html?id=cobblestone" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/cobblestone-1-480x360.webp" alt="Cobblestone">
+            <span class="item-card-badge">5 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Cobblestone</h4>
+            <p>Hand-cut granite and sandstone cobbles. Extremely high weight tolerance for driveways and public pathways.</p>
+          </div>
+        </a>
+        <!-- Ledge -->
+        <a href="category.html?id=ledge-stone" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/ledgestone-1-480x360.webp" alt="Ledge Stone">
+            <span class="item-card-badge">1 Product</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Ledge Stone</h4>
+            <p>Layered stone strip panels creating deep shadow lines. Ideal for feature pillars and modern fireplaces.</p>
+          </div>
+        </a>
+        <!-- Copings -->
+        <a href="category.html?id=pool-copings" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/pool_copings-1-480x360.webp" alt="Pool Copings">
+            <span class="item-card-badge">3 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Pool Copings</h4>
+            <p>Bullnosed, drop-faced, and rebated pool edge stones in matching sandstone, limestone, and granite materials.</p>
+          </div>
+        </a>
+        <!-- Stepping Stones -->
+        <a href="category.html?id=stepping-stones" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/stepping_stones-480x360.webp" alt="Stepping Stones">
+            <span class="item-card-badge">4 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Stepping Stones</h4>
+            <p>Irregular flagstones and round-cut stepping steps. Smooth-honed profiles perfect for lawn paths.</p>
+          </div>
+        </a>
+        <!-- Mosaics -->
+        <a href="category.html?id=slate-stone-mosaics" class="item-card">
+          <div class="item-card-img">
+            <img src="https://balajistoneexports.com/wp-content/uploads/2025/07/slate_stone_mosaics-480x360.webp" alt="Slate Stone Mosaics">
+            <span class="item-card-badge">5 Products</span>
+          </div>
+          <div class="item-card-body">
+            <h4>Slate Stone Mosaics</h4>
+            <p>Mesh-mounted slate and quartzite small tiles in herringbone, brick, and grid styles for kitchen and bath splashbacks.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+<!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Widget 1: About -->
+        <div class="footer-widget">
+          <div style="margin-bottom: 20px;">
+            <img src="logo-dark.svg" alt="TerraCore Stone Logo" style="height: 50px;">
+          </div>
+          <p>Premium Indian Natural Stone Exporters. Delivering world-class Sandstone, Marble, Granite, Slate, and Quartzite across 20+ countries with unmatched craftsmanship, integrity, and commitment to quality.</p>
+        </div>
+
+        <!-- Widget 2: Quick Links -->
+        <div class="footer-widget">
+          <h4 class="footer-widget-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Widget 3: Categories -->
+        <div class="footer-widget">
+          <h4 class="footer-widget-title">Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html#natural-stones">Natural Stones</a></li>
+            <li><a href="products.html#stone-products">Stone Products</a></li>
+          </ul>
+        </div>
+
+        <!-- Widget 4: Contact -->
+        <div class="footer-widget footer-contact-details">
+          <h4 class="footer-widget-title">Contact Details</h4>
+          <p>Office No. 20, First Floor, Shivalick Chamber 2, Near Shiv Shakti Chamber-2, 8-A National highway, Trajpar, Morbi, Gujarat, 363641.</p>
+          <p>Phone: <a href="tel:+918238150989">+91 82381 50989</a></p>
+          <p>Email: <a href="mailto:Deep.skyimpex@gmail.com">Deep.skyimpex@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Absolute Footer -->
+    <div class="absolute-footer">
+      <div class="container">
+        <p>&copy; 2026 TerraCore Stone. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/918238150989?text=Hello%20TerraCore%20Stone,%20I%20have%20an%20inquiry%20regarding%20natural%20stones." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.248 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.739-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.963C16.48 2.01 14.041.985 11.53.985 6.096.985 1.674 5.357 1.67 10.785c-.001 1.761.463 3.483 1.345 5.016l-.995 3.637 3.73-.972c1.472.8 3.037 1.22 4.606 1.22l.006-.002zm11.528-7.797c-.301-.15-1.782-.876-2.057-.976-.275-.1-.476-.15-.676.15-.2.3-.777.976-.951 1.176-.175.2-.351.224-.652.074-1.282-.64-2.115-1.055-2.966-2.51-.226-.388.226-.361.648-1.2.075-.15.038-.282-.019-.382-.056-.1-.476-1.144-.652-1.567-.172-.411-.367-.354-.505-.361-.131-.006-.282-.008-.433-.008-.15 0-.396.056-.604.282-.208.226-.792.774-.792 1.889 0 1.115.811 2.193.924 2.344.113.15 1.597 2.438 3.869 3.414.54.232.962.37 1.291.474.543.172 1.037.148 1.428.09.435-.064 1.782-.726 2.032-1.429.25-.701.25-1.302.175-1.429-.075-.125-.275-.2-.576-.35z"/>
+    </svg>
+  </a>
+
+  <!-- Embedded JS for Mobile Menu Toggle -->
+  <script>
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      mobileToggle.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      if(!link.parentNode.classList.contains('dropdown')) {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+          mobileToggle.classList.remove('active');
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
